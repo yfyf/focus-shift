@@ -37,15 +37,9 @@ function handleKeyDown(event) {
 
     logging.group(`focus-shift: ${event.key}`)
     if (hasGreenLight) {
-      event.preventDefault()
       const wasHandled = handleUserDirection(KEY_TO_DIRECTION[event.key])
-
-      if (!wasHandled) {
-        dispatchFocusShiftEvent("exhausted", eventTarget, {
-          detail: { direction: direction, keyboardEvent: event },
-          cancelable: false,
-          bubbles: true
-        })
+      if (wasHandled) {
+        event.preventDefault();
       }
     } else {
       logging.debug("Handling canceled via 'focus-shift:initiate' event")
