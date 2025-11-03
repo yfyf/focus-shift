@@ -194,6 +194,10 @@ function isBeingRendered(element) {
     const parentStyle = window.getComputedStyle(element.parentElement, null)
     if (hasHidingStyleProperty(parentStyle)) return false
   }
+  if (typeof element.checkVisibility === "function") {
+    if (!element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true, opacityProperty: true, visibilityProperty: true }))
+      return false
+  }
   const elementStyle = window.getComputedStyle(element, null)
   if (
     hasHidingStyleProperty(elementStyle) ||
